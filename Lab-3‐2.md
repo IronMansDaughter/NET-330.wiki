@@ -8,7 +8,7 @@
 
 3. Enter global configuration mode:
 
-** configure terminal**
+**configure terminal**
 
 4. Define a DHCP pool and specify the network, subnet mask, and IP address range:
 
