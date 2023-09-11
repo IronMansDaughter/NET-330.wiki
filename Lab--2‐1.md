@@ -1,6 +1,6 @@
 # Commands to navigate different modes on a Cisco Switch/Router (enable, config t...) and how you know what mode you are in
 
-To enter privileged EXEC mode: **enable**
+To enter privileged EXEC mode:"' **enable** "'
 To enter global configuration mode: **configure terminal or config t**
 To enter interface configuration mode: **interface <interface> (e.g., interface GigabitEthernet0/1)**
 To exit from a configuration mode and return to the previous mode: **exit**
