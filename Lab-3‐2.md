@@ -33,3 +33,7 @@ Access the interface configuration mode for the router interface connected to th
 Add the IP helper address to direct DHCP requests to the DHCP server's IP address:
 
 **ip helper-address <dhcp_server_ip>**
+
+# Troubleshooting
+
+The only problem I had during this lab was that I accidentally typed in the wrong address when using the "ip helper-address" command, however I quickly realized my mistake and fixed it right away by using the correct DHCP server address. 
