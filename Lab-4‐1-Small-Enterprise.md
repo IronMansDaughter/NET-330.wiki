@@ -105,7 +105,7 @@ West-MLS# **write memory**
 
 This command will save the running configuration to the startup configuration, ensuring that your changes persist after a reboot.
 
-# Configure North and South edge switches :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+# Configure North and South edge switches ::::::::::::::::::::::::::::::::::::::::::::
 
 Set the Hostname for the Edge Switches:
 
