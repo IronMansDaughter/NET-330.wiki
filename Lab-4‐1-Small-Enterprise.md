@@ -1,11 +1,11 @@
-# Lab Prep :::::::
+# Lab Prep :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 <img width="518" alt="Screenshot 2023-09-20 at 3 25 52 PM" src="https://github.com/IronMansDaughter/NET-330/assets/90567442/563fc508-7fc9-40a0-88fe-bd3d5b3e910b">
 <img width="563" alt="Screenshot 2023-09-20 at 3 26 56 PM" src="https://github.com/IronMansDaughter/NET-330/assets/90567442/78b242a4-5d25-4335-b1d4-d80fdeef70bf">
 
 <img width="482" alt="Screenshot 2023-09-20 at 3 31 09 PM" src="https://github.com/IronMansDaughter/NET-330/assets/90567442/635c287a-e6b1-40db-92f7-53be4c564909">
 
-# Configuring MLS ---------
+# Configuring MLS :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Set the Hostname for the MLS:
 
@@ -105,7 +105,7 @@ West-MLS# **write memory**
 
 This command will save the running configuration to the startup configuration, ensuring that your changes persist after a reboot.
 
-# Configure North and South edge switches ---------
+# Configure North and South edge switches :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Set the Hostname for the Edge Switches:
 
@@ -179,7 +179,7 @@ To save the configuration, use the write memory command or its shorthand version
 
 North-West-Wing-SW# **write memory**
 
-## Cisco - Save Configuration ---------
+## Cisco - Save Configuration :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Configuration changes take effect immediately on Cisco - but they are not saved!  If you reboot without saving, the config will be lost.
 To save the current configuration, the command is:
