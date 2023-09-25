@@ -192,3 +192,8 @@ To save the current configuration, the command is:
 <img width="632" alt="Screenshot 2023-09-20 at 3 42 15 PM" src="https://github.com/IronMansDaughter/NET-330/assets/90567442/048a2ec4-25a4-48f0-b110-50cc94e73b50">
 
 <img width="576" alt="Screenshot 2023-09-20 at 3 42 23 PM" src="https://github.com/IronMansDaughter/NET-330/assets/90567442/0c657472-bcb9-4868-8584-f35e6b9edbd6">
+
+# Configuration File Link
+
+https://docs.google.com/document/d/1jAfPrFBkKoWYeFe0GUKJx7vc7237vnAy80y1hFo5fMs/edit
+
