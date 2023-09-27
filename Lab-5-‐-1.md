@@ -17,20 +17,25 @@
 
       name Clinic
 
-**vlan 3**
-**name Visitor**
+      vlan 3
 
-**vlan 4**
-**name Office**
+      name Visitor
 
-**vlan 5**
-**name Counseling**
+      vlan 4
 
-- Add IP addresses to VLAN interfaces
+      name Office
 
-**interface Vlan2**
-**ip address 10.2.0.1 255.255.255.0**
-**no shutdown**
+      vlan 5
+
+      name Counseling
+
+**Add IP addresses to VLAN interfaces**
+
+      interface Vlan2
+
+      ip address 10.2.0.1 255.255.255.0
+
+      no shutdown
 
 interface Vlan3
 ip address 10.3.0.1 255.255.255.0
