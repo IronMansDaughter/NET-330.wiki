@@ -3,18 +3,19 @@
 
 ## 1. Configure Hospital Router
 
-**enable**
+      enable
 
-**configure terminal**
+      configure terminal
 
-       Enable routing
+**Enable routing**
 
-**ip routing**
+      ip routing
 
-       Add VLANs to Router
+**Add VLANs to Router**
 
-**vlan 2**
-**name Clinic**
+      vlan 2
+
+      name Clinic
 
 **vlan 3**
 **name Visitor**
