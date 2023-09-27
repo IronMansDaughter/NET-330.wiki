@@ -37,155 +37,241 @@
 
       no shutdown
 
-interface Vlan3
-ip address 10.3.0.1 255.255.255.0
-no shutdown
+      interface Vlan3
 
-interface Vlan4
-ip address 10.4.0.1 255.255.255.0
-no shutdown
+      ip address 10.3.0.1 255.255.255.0
 
-interface Vlan5
-ip address 10.5.0.1 255.255.255.0
-no shutdown
+      no shutdown
 
-! Configure trunk ports to connect to core switches
-interface GigabitEthernet0/1
-switchport mode trunk
-switchport trunk allowed vlan all
+      interface Vlan4
 
-end
-2. Configure North-Core Switch (similar for South-Core)
-bash
-Copy code
-enable
-configure terminal
+      ip address 10.4.0.1 255.255.255.0
 
-! Add VLANs
-vlan 2
-name Clinic
-vlan 3
-name Visitor
-vlan 4
-name Office
-vlan 5
-name Counseling
+      no shutdown
 
-! Configure trunk ports to connect router and edge switch
-interface GigabitEthernet0/1
-switchport mode trunk
-switchport trunk allowed vlan all
+      interface Vlan5
 
-end
-3. Configure North Wing Edge Switch (similar for South Wing)
-bash
-Copy code
-enable
-configure terminal
+      ip address 10.5.0.1 255.255.255.0
 
-! Assign ports to Clinic VLAN
-interface range FastEthernet0/1 - 6
-switchport mode access
-switchport access vlan 2
+      no shutdown
 
-! Assign ports to Visitor VLAN
-interface range FastEthernet0/7 - 10
-switchport mode access
-switchport access vlan 3
+**Configure trunk ports to connect to core switches**
 
-! Assign ports to Office VLAN
-interface range FastEthernet0/11 - 16
-switchport mode access
-switchport access vlan 4
+      interface GigabitEthernet0/1
 
-! Configure trunk port to connect core switch
-interface GigabitEthernet0/1
-switchport mode trunk
-switchport trunk allowed vlan all
+      switchport mode trunk
 
-end
-4. Configure Data-Center-Core Switch
-bash
-Copy code
-enable
-configure terminal
+      switchport trunk allowed vlan all
 
-! Only uses VLAN 1, so minimal config required
+      end
 
-end
-5. Configure DHCP Server
-bash
-Copy code
-enable
-configure terminal
+## 2. Configure North-Core Switch (similar for South-Core)
 
-! Assign DHCP server proper address
-interface Vlan1
-ip address 10.1.0.2 255.255.255.0
-no shutdown
+      enable
 
-! Create DHCP pools for the client VLANs
-ip dhcp pool Clinic
-network 10.2.0.0 255.255.255.0
-default-router 10.2.0.1
-dns-server [DNS_IP]
-exit
+      configure terminal
 
-ip dhcp pool Visitor
-network 10.3.0.0 255.255.255.0
-default-router 10.3.0.1
-dns-server [DNS_IP]
-exit
+**Add VLANs**
 
-ip dhcp pool Office
-network 10.4.0.0 255.255.255.0
-default-router 10.4.0.1
-dns-server [DNS_IP]
-exit
+      vlan 2
 
-ip dhcp pool Counseling
-network 10.5.0.0 255.255.255.0
-default-router 10.5.0.1
-dns-server [DNS_IP]
-exit
+      name Clinic
 
-! To get DHCP working, configure the IP Helper address on the router
-interface Vlan2
-ip helper-address [DHCP_SERVER_IP]
-exit
+      vlan 3
 
-interface Vlan3
-ip helper-address [DHCP_SERVER_IP]
-exit
+      name Visitor
 
-interface Vlan4
-ip helper-address [DHCP_SERVER_IP]
-exit
+      vlan 4
 
-interface Vlan5
-ip helper-address [DHCP_SERVER_IP]
-exit
+      name Office
 
-end
-6. Configure Clients in North Wing Edge (similar for other VLANs)
-Ensure that the client PCs are set to obtain IP addresses automatically (DHCP) and connected to the correct ports for their respective VLANs.
+      vlan 5
 
-7. Configure DNS
-bash
-Copy code
-enable
-configure terminal
+      name Counseling
 
-! Assign appropriate IP address to the DNS server
-interface Vlan1
-ip address [DNS_SERVER_IP] 255.255.255.0
-no shutdown
+**Configure trunk ports to connect router and edge switch**
 
-! Enable DNS services
-ip dns server
+      interface GigabitEthernet0/1
 
-! Create A Records for your two servers
-ip host ns.station-number-word.com [DNS_SERVER_IP]
-ip host dhcp.station-number-word.com [DNS_SERVER_IP]
+      switchport mode trunk
 
-end
+      switchport trunk allowed vlan all
+
+      end
+
+## 3. Configure North Wing Edge Switch (similar for South Wing)
+
+      enable
+
+      configure terminal
+
+**Assign ports to Clinic VLAN**
+
+      interface range FastEthernet0/1 - 6
+
+      switchport mode access
+
+      switchport access vlan 2
+
+**Assign ports to Visitor VLAN**
+
+      interface range FastEthernet0/7 - 10
+
+      switchport mode access
+
+      switchport access vlan 3
+
+**Assign ports to Office VLAN**
+
+      interface range FastEthernet0/11 - 16
+
+      switchport mode access
+
+      switchport access vlan 4
+
+**Configure trunk port to connect core switch**
+
+      interface GigabitEthernet0/1
+
+      switchport mode trunk
+
+      switchport trunk allowed vlan all
+
+      end
+
+## 4. Configure Data-Center-Core Switch
+
+      enable
+
+      configure terminal
+
+**Only uses VLAN 1, so minimal config required**
+
+      end
+
+## 5. Configure DHCP Server
+
+      enable
+
+      configure terminal
+
+**Assign DHCP server proper address**
+
+      interface Vlan1
+
+      ip address 10.1.0.2 255.255.255.0
+
+      no shutdown
+
+**Create DHCP pools for the client VLANs**
+
+      ip dhcp pool Clinic
+
+      network 10.2.0.0 255.255.255.0
+
+      default-router 10.2.0.1
+
+      dns-server [DNS_IP]
+
+      exit
+
+
+
+      ip dhcp pool Visitor
+
+      network 10.3.0.0 255.255.255.0
+
+      default-router 10.3.0.1
+
+      dns-server [DNS_IP]
+
+      exit
+
+
+
+      ip dhcp pool Office
+
+      network 10.4.0.0 255.255.255.0
+
+      default-router 10.4.0.1
+
+      dns-server [DNS_IP]
+
+      exit
+
+
+
+      ip dhcp pool Counseling
+
+      network 10.5.0.0 255.255.255.0
+
+      default-router 10.5.0.1
+
+      dns-server [DNS_IP]
+
+      exit
+
+**To get DHCP working, configure the IP Helper address on the router**
+
+     interface Vlan2
+
+     ip helper-address [DHCP_SERVER_IP]
+
+     exit
+
+
+
+     interface Vlan3
+
+     ip helper-address [DHCP_SERVER_IP]
+
+     exit
+
+
+
+     interface Vlan4
+
+     ip helper-address [DHCP_SERVER_IP]
+
+     exit
+
+
+
+     interface Vlan5
+
+     ip helper-address [DHCP_SERVER_IP]
+
+     exit
+
+
+     end
+
+## 6. Configure Clients in North Wing Edge (similar for other VLANs)
+
+- Ensure that the client PCs are set to obtain IP addresses automatically (DHCP) and connected to the correct ports for their respective VLANs.
+
+## 7. Configure DNS
+
+      enable
+
+      configure terminal
+
+**Assign appropriate IP address to the DNS server**
+
+      interface Vlan1
+
+      ip address [DNS_SERVER_IP] 255.255.255.0
+
+      no shutdown
+
+**Enable DNS services**
+
+      ip dns server
+
+**Create A Records for your two servers**
+
+      ip host ns.station-number-word.com [DNS_SERVER_IP]
+
+      ip host dhcp.station-number-word.com [DNS_SERVER_IP]
+
+      end
