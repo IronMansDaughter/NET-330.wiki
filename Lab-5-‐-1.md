@@ -7,11 +7,11 @@
 
 **configure terminal**
 
-    Enable routing
+       Enable routing
 
 **ip routing**
 
-    Add VLANs to Router
+       Add VLANs to Router
 
 **vlan 2**
 **name Clinic**
